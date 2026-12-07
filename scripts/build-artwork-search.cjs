@@ -9,7 +9,7 @@ for(const work of designs)for(const lang of ['en','fr']){
  const url=origin+'/artworks/'+lang+'/'+work.id+'.html';urls.push(url);
  const en=origin+'/artworks/en/'+work.id+'.html',fr=origin+'/artworks/fr/'+work.id+'.html';
  const description=lang==='fr'?work.descriptionFr:work.descriptionEn;
- const workTitle=lang==='en'?(work.titleEn??work.title):work.title;
+ const workTitle=work.title;
  const title=workTitle+' — '+(lang==='fr'?'Art et poésie':'Art and poetry')+' | MUSÉE SANCH';
  const image=new URL(work.image,origin).href;
  const schema={'@context':'https://schema.org','@type':'VisualArtwork','@id':url+'#artwork',url,name:workTitle,description,image,dateCreated:work.year,inLanguage:lang,creator:{'@type':'Person','@id':'https://sanchitbabbar.com/#person',name:'Sanchit Babbar',url:'https://sanchitbabbar.com/'}};
@@ -27,7 +27,7 @@ for(const work of designs)for(const lang of ['en','fr']){
  const file=path.join(out,'artworks',lang,work.id+'.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);
 }
 fs.writeFileSync(path.join(out,'artwork-search-entry.js'),`(function(){const script=document.currentScript,id=script.dataset.artwork,lang=script.dataset.language;document.documentElement.lang=lang;window.addEventListener('load',()=>{window.dispatchEvent(new CustomEvent('musee:language',{detail:lang}));const workIndex=designs.findIndex(w=>w.id===id);const dialog=document.getElementById('artwork-detail');if(dialog.open)dialog.close();const card=document.querySelectorAll('.artwork-card')[workIndex];if(card)card.click();});})();`);
-const imageEntries=designs.flatMap(work=>['en','fr'].map(lang=>'<url><loc>'+origin+'/artworks/'+lang+'/'+work.id+'.html</loc><image:image><image:loc>'+esc(new URL(work.image,origin).href)+'</image:loc><image:title>'+esc(lang==='en'?(work.titleEn??work.title):work.title)+'</image:title></image:image></url>')).join('');
+const imageEntries=designs.flatMap(work=>['en','fr'].map(lang=>'<url><loc>'+origin+'/artworks/'+lang+'/'+work.id+'.html</loc><image:image><image:loc>'+esc(new URL(work.image,origin).href)+'</image:loc><image:title>'+esc(work.title)+'</image:title></image:image></url>')).join('');
 fs.writeFileSync(path.join(out,'image-sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+imageEntries+'</urlset>');
 let sitemap=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');sitemap=sitemap.replace('</urlset>',designs.map(work=>'<url><loc>'+origin+'/artworks/en/'+work.id+'.html</loc></url><url><loc>'+origin+'/artworks/fr/'+work.id+'.html</loc></url>').join('')+'</urlset>');fs.writeFileSync(path.join(out,'sitemap.xml'),sitemap);
 fs.appendFileSync(path.join(out,'robots.txt'),'\nSitemap: '+origin+'/image-sitemap.xml\n');
