@@ -12,7 +12,7 @@ for(const work of designs)for(const lang of ['en','fr']){
  const title=work.title+' — '+(lang==='fr'?'Art et poésie':'Art and poetry')+' | MUSÉE SANCH';
  const image=new URL(work.image,origin).href;
  const schema={'@context':'https://schema.org','@type':'VisualArtwork','@id':url+'#artwork',url,name:work.title,description,image,dateCreated:work.year,inLanguage:lang,creator:{'@type':'Person','@id':'https://sanchitbabbar.com/#person',name:'Sanchit Babbar',url:'https://sanchitbabbar.com/'}};
- let html=template.replace('<head>','<head><base href="/">').replace('<html lang="fr">','<html lang="'+lang+'">');
+ let html=template.replace(/\b(href|src)="\.\//g,'$1="/').replace('<html lang="fr">','<html lang="'+lang+'">');
  html=html.replace(/<title>.*?<\/title>/,'<title>'+esc(title)+'</title>');
  html=html.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">');
  html=html.replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+url+'">');
@@ -30,5 +30,6 @@ const imageEntries=designs.flatMap(work=>['en','fr'].map(lang=>'<url><loc>'+orig
 fs.writeFileSync(path.join(out,'image-sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+imageEntries+'</urlset>');
 let sitemap=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');sitemap=sitemap.replace('</urlset>',designs.map(work=>'<url><loc>'+origin+'/artworks/en/'+work.id+'.html</loc></url><url><loc>'+origin+'/artworks/fr/'+work.id+'.html</loc></url>').join('')+'</urlset>');fs.writeFileSync(path.join(out,'sitemap.xml'),sitemap);
 fs.appendFileSync(path.join(out,'robots.txt'),'\nSitemap: '+origin+'/image-sitemap.xml\n');
-return [...urls.map(url=>url.replace(origin,'')),'/artwork-search-entry.js','/image-sitemap.xml'];
+const publicArtworkPaths=urls.map(url=>url.replace(origin,''));
+return [...publicArtworkPaths,...publicArtworkPaths.map(url=>url.replace(/\.html$/,'')),'/artwork-search-entry.js','/image-sitemap.xml'];
 };

@@ -4,7 +4,7 @@ const dialog = document.getElementById('artwork-detail');
 let returnTo;
 for (const [index, work] of designs.entries()) {
  const card = document.createElement('button'); card.className = 'artwork-card'; card.type = 'button';
- const img = document.createElement('img'); img.src = '.' + (work.thumbnail ?? work.image); img.alt = work.title; img.loading = index < 3 ? 'eager' : 'lazy'; img.width = 600; img.height = 800;
+ const img = document.createElement('img'); img.src = work.thumbnail ?? work.image; img.alt = work.title; img.loading = index < 3 ? 'eager' : 'lazy'; img.width = 600; img.height = 800;
  if (work.id === 'celle-qui-est') img.style.objectPosition = 'bottom';
  const title = document.createElement('h2'); title.textContent = work.title;
  const meta = document.createElement('div'); meta.className = 'artwork-meta';
@@ -15,7 +15,7 @@ for (const [index, work] of designs.entries()) {
   img.style.transform='scale(1.08)';preview.append(img);card.append(preview,title,meta);
  }else{card.append(img,title,meta);} grid.append(card);
  card.addEventListener('click', () => {
-  window.dispatchEvent(new CustomEvent('musee:artwork-selected',{detail:work}));returnTo=card; const image=document.getElementById('detail-image'); image.src='.'+work.image; image.alt=work.title; image.classList.remove('framed'); image.closest('.image-panel').classList.remove('is-framed'); document.getElementById('artwork-toggle').setAttribute('aria-pressed','true');
+  window.dispatchEvent(new CustomEvent('musee:artwork-selected',{detail:work}));returnTo=card; const image=document.getElementById('detail-image'); image.src=work.image; image.alt=work.title; image.classList.remove('framed'); image.closest('.image-panel').classList.remove('is-framed'); document.getElementById('artwork-toggle').setAttribute('aria-pressed','true');
   document.getElementById('detail-title').textContent=work.title;
   document.getElementById('detail-description').textContent=(language==='fr'?work.descriptionFr:work.descriptionEn);
   document.getElementById('detail-year').textContent=work.year+(language==='fr'?' · Édition limitée · ':' · Limited edition · ')+work.availablePieces+(language==='fr'?' exemplaire(s) disponible(s)':' pieces available');
