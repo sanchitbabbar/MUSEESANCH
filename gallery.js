@@ -5,6 +5,7 @@ let returnTo;
 for (const [index, work] of designs.entries()) {
  const card = document.createElement('button'); card.className = 'artwork-card'; card.type = 'button';
  const img = document.createElement('img'); img.src = '.' + (work.thumbnail ?? work.image); img.alt = work.title; img.loading = index < 3 ? 'eager' : 'lazy'; img.width = 600; img.height = 800;
+ if (work.id === 'celle-qui-est') img.style.objectPosition = 'bottom';
  if (work.id === 'lencre-et-sa-trace') img.style.objectPosition = 'bottom';
  const title = document.createElement('h2'); title.textContent = work.title;
  const meta = document.createElement('div'); meta.className = 'artwork-meta';
