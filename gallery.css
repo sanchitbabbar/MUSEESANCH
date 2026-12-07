@@ -65,3 +65,9 @@ header .back:focus,header .back:focus-visible{outline:none;box-shadow:none;text-
  #artwork-detail #close-detail::after{transform:translate(-50%,-50%) rotate(-45deg);}
  #artwork-detail #close-detail:hover,#artwork-detail #close-detail:focus-visible{color:#fff;}
 }
+
+/* Keep the close control above both artwork and scrolling text. */
+#artwork-detail > #close-detail{position:absolute;top:8px;right:8px;z-index:20;width:44px;height:44px;padding:0;border:0;background:transparent;color:rgba(255,255,255,.75);font-size:0;cursor:pointer;}
+#artwork-detail > #close-detail::before,#artwork-detail > #close-detail::after{content:"";position:absolute;top:50%;left:50%;width:15px;height:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;}
+#artwork-detail > #close-detail::after{transform:translate(-50%,-50%) rotate(-45deg);}
+#artwork-detail > #close-detail:hover,#artwork-detail > #close-detail:focus-visible{color:#fff;}
