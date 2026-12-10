@@ -3,6 +3,7 @@ module.exports=function(root,out){
 const source=fs.readFileSync(path.join(root,'gallery.js'),'utf8');
 const designs=JSON.parse(source.match(/^const designs = (\[.*\]);/m)[1]);
 const template=fs.readFileSync(path.join(root,'artworks.html'),'utf8');
+function artworkSizeSummary(work,lang){return work.sizes.map(size=>size.id==='print-40x60'?size.dimensions+' — €'+size.price+' ('+(lang==='fr'?'Tirage seul':'Print only')+(size.availability==='sold-out'?(lang==='fr'?' · Indisponible':' · Unavailable'):'')+')':size.dimensions+(size.recommended.startsWith('Framed')?(lang==='fr'?' (encadré)':' (framed)'):'')).join(' · ');}
 const origin='https://www.museesanch.com',urls=[];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 for(const work of designs)for(const lang of ['en','fr']){
@@ -22,7 +23,7 @@ for(const work of designs)for(const lang of ['en','fr']){
  html=html.replace('</head>','<link rel="alternate" hreflang="en" href="'+en+'"><link rel="alternate" hreflang="fr" href="'+fr+'"><link rel="alternate" hreflang="x-default" href="'+en+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head>');
  html=html.replace('<dialog id="artwork-detail"','<dialog open id="artwork-detail"');
  html=html.replace('<img id="detail-image" alt="">','<img id="detail-image" src="'+work.image+'" alt="'+esc(workTitle)+'">');
- for(const [id,value]of Object.entries({'detail-title':workTitle,'detail-description':description,'detail-year':work.year,'detail-price':(lang==='fr'?'À partir de €':'From €')+work.basePrice,'detail-sizes':work.sizes.map(s=>s.dimensions).join(' · ')}))html=html.replace(new RegExp('(<[^>]+id="'+id+'"[^>]*>).*?(<\\/[^>]+>)'),(_,a,b)=>a+esc(value)+b);
+ for(const [id,value]of Object.entries({'detail-title':workTitle,'detail-description':description,'detail-year':work.year,'detail-price':(lang==='fr'?'À partir de €':'From €')+work.basePrice,'detail-sizes':artworkSizeSummary(work,lang)}))html=html.replace(new RegExp('(<[^>]+id="'+id+'"[^>]*>).*?(<\\/[^>]+>)'),(_,a,b)=>a+esc(value)+b);
  if(work.techniqueEn)html=html.replace('<p id="detail-technique" hidden></p>','<p id="detail-technique">'+esc(lang==='fr'?'Technique : '+work.technique:'Technique: '+work.techniqueEn)+'</p>');
  // Reuse the real collection's viewer and enquiry form, not a separate design.
  html=html.replace('</body>','<script src="/artwork-search-entry.js" data-artwork="'+work.id+'" data-language="'+lang+'"></script></body>');
