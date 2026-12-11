@@ -3,7 +3,7 @@ module.exports=function(root,out){
 const source=fs.readFileSync(path.join(root,'gallery.js'),'utf8');
 const designs=JSON.parse(source.match(/^const designs = (\[.*\]);/m)[1]);
 const template=fs.readFileSync(path.join(root,'artworks.html'),'utf8');
-function artworkSizeSummary(work,lang){return work.sizes.map(size=>size.id==='print-40x60'?size.dimensions+' — €'+size.price+' ('+(lang==='fr'?'Une présence discrète':'Distinctive presence')+(size.availability==='sold-out'?(lang==='fr'?' · Indisponible':' · Unavailable'):'')+')':size.dimensions+(size.recommended.startsWith('Framed')?(lang==='fr'?' (encadré)':' (framed)'):'')).join(' · ');}
+function artworkSizeSummary(work){return [...new Set(work.sizes.map(size=>size.dimensions))].join(' · ');}
 const origin='https://www.museesanch.com',urls=[];
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 for(const work of designs)for(const lang of ['en','fr']){
