@@ -71,3 +71,6 @@ header .back:focus,header .back:focus-visible{outline:none;box-shadow:none;text-
 #artwork-detail > #close-detail::before,#artwork-detail > #close-detail::after{content:"";position:absolute;top:50%;left:50%;width:15px;height:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;}
 #artwork-detail > #close-detail::after{transform:translate(-50%,-50%) rotate(-45deg);}
 #artwork-detail > #close-detail:hover,#artwork-detail > #close-detail:focus-visible{color:#fff;}
+
+/* Keep the acquisition price secondary to the artwork and its text. */
+#artwork-detail .detail-copy #detail-price{font-size:13px;font-weight:300;line-height:1.6;color:#999;letter-spacing:0;margin:20px 0 24px;}
