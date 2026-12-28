@@ -23,3 +23,13 @@ cloudflare-deploy/
 emails.txt
 *.pages
 .env.*
+
+# Local provider credentials and private exports
+.dev.vars*
+.wrangler/
+*.pem
+*.key
+/private-data/
+/exports/
+*subscribers*.csv
+*subscribers*.xlsx

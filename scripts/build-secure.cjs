@@ -10,7 +10,7 @@ const files = ['favicon.ico','apple-touch-icon.png','index.html','artworks.html'
   'artwork-request.css','artwork-request.js','collection-choice.css','collection-choice.js','collection-intro.css','collection-intro.js',
   'language-choice.js','language-choice.css','cookie-consent.js','cookie-consent.css',
   'legal.css','legal-notice.html','legal-notice-en.html','privacy-policy.html','privacy-policy-en.html',
-  'terms.html','terms-en.html','robots.txt','sitemap.xml'];
+  'terms.html','terms-en.html','robots.txt','sitemap.xml','1740fa0679ca3cc397462e4b074feda7.txt'];
 for (const file of files) fs.copyFileSync(path.join(root,file),path.join(out,file));
 for (const directory of ['images','fonts']) {
   const source = path.join(root,directory);
@@ -38,6 +38,6 @@ fs.writeFileSync(path.join(out,'_routes.json'),JSON.stringify({version:1,include
 fs.writeFileSync(path.join(out,'_headers'),'/*\n'+Object.entries(headers).map(([k,v])=>`  ${k}: ${v}`).join('\n')+'\n  ! Access-Control-Allow-Origin\n');
 // Apache/SiteGround equivalent. Do not preload HSTS or affect other subdomains.
 const apache = `<IfModule mod_headers.c>\n${Object.entries(headers).map(([k,v])=>`Header always set ${k} "${v}"`).join('\n')}\nHeader always unset Access-Control-Allow-Origin\n</IfModule>\nOptions -Indexes\n<FilesMatch "(^\\.|\\.(?:txt|json|zip|pages|env|log|sql|bak)$)">\nRequire all denied\n</FilesMatch>\n<Files "robots.txt">\nRequire all granted\n</Files>\n`;
-fs.writeFileSync(path.join(out,'.htaccess'),apache);
+fs.writeFileSync(path.join(out,'.htaccess'),apache+'<Files \"1740fa0679ca3cc397462e4b074feda7.txt\">\nRequire all granted\n</Files>\n');
 fs.copyFileSync(path.join(out,'_headers'),path.join(root,'_headers'));
 console.log('Built dist/ from an explicit public-file allowlist, with security headers.');

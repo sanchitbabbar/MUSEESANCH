@@ -17,6 +17,7 @@ test('public deployment contains no credentials, subscriber files, archives or s
   assert.ok(files.includes('_headers'));
   assert.ok(files.includes('functions/_middleware.js'));
   assert.ok(files.includes('404.html'));
+  assert.ok(!files.some(file=>file.endsWith('.php')), 'No PHP source in the Pages upload');
 });
 
 test('edge middleware rejects private paths and write methods without touching data', async () => {
@@ -28,12 +29,20 @@ test('edge middleware rejects private paths and write methods without touching d
     assert.equal((await run(url)).status,404,url);
   }
   assert.equal(nextCalls,0);
-  for(const url of ['/','/artworks.html','/artworks','/api/visitor-language.php']) {
+  for(const url of ['/','/artworks.html','/artworks']) {
     const response=await run(url);assert.equal(response.status,200,url);
     assert.equal(response.headers.get('Access-Control-Allow-Origin'),null);
     assert.equal(await response.text(),'ok');
     for(const [name,value] of Object.entries(headers))assert.equal(response.headers.get(name),value,name);
   }
+  const language=await run('/api/visitor-language.php');
+  assert.match(language.headers.get('Content-Type'),/application\/json/);
+  assert.match(language.headers.get('Cache-Control'),/no-store/);
+  assert.deepEqual(await language.json(),{language:'en'});
+  const frenchRequest=new Request('https://www.museesanch.com/api/visitor-language.php');
+  Object.defineProperty(frenchRequest,'cf',{value:{country:'FR'}});
+  const french=await onRequest({request:frenchRequest,next:()=>{throw Error('Must not serve a static PHP file');}});
+  assert.deepEqual(await french.json(),{language:'fr'});
   assert.equal((await run('/artworks.html','POST')).status,405);
   const assets=source.match(/const PUBLIC_FILES = (.*);/)[1];
   for(const asset of JSON.parse(assets).filter(p=>p.startsWith('/images/')||p.startsWith('/fonts/'))) {

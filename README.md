@@ -21,7 +21,8 @@ Explicit stored language wins. Otherwise FR country = French, all other or unkno
 countries = English. The first-visit language chooser remains available.
 SiteGround serves api/visitor-language.php using Cloudflare's CF-IPCountry header.
 Enable IP Geolocation and proxy museesanch.com through Cloudflare for that header.
-Cloudflare Pages instead uses functions/api/visitor-language.php.js and request.cf.country.
+Cloudflare Pages middleware returns the language JSON directly using request.cf.country.
+The PHP fallback is not uploaded to Pages.
 Both endpoint variants return only the language and disable caching. Local preview
 has no country information and defaults to English. Browser language is not used.
 

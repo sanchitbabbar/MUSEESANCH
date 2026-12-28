@@ -154,6 +154,19 @@
 .originals-scroll-light{height:48px;overflow:visible;background:linear-gradient(to top,#fff,transparent);transform-origin:bottom;animation:musee-discover-line 2s ease-in-out infinite}
 .originals-scroll-light::after{display:none;animation:none}
 
+/* View changes must never scroll-anchor the incoming collection out of sight. */
+.collection-entry-stage,.choice-sheet{overflow-anchor:none}
+.choice-sheet{opacity:1;transform:none}
+
+/* A visible base prevents composited panels from remaining transparent after a fade. */
+.museum-curtain-leaving{animation:museum-safe-depart var(--museum-curtain-duration,350ms) cubic-bezier(.45,0,.55,1)!important}
+.museum-curtain-arriving{animation:museum-safe-arrive var(--museum-curtain-duration,1600ms) cubic-bezier(.45,0,.55,1)!important}
+@keyframes museum-safe-depart{from{opacity:1}to{opacity:.45}}
+@keyframes museum-safe-arrive{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){@keyframes museum-safe-arrive{from{opacity:.45}to{opacity:1}}}
+/* Keep the inline collection on the normal paint surface during fades. */
+.collection-choice,.choice-sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
 /* Keep mobile inputs at native zoom and the form steady as the keyboard opens. */
 @media(max-width:700px){
  .choice-form-view input,.choice-form-view textarea{font-size:16px;line-height:1.6;min-width:0;scroll-margin-block:24px}
