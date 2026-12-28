@@ -58,8 +58,8 @@ sheet.append(printClose,printNotice);
 const framingVideo=printNotice.querySelector('video');
 const printContinue=printNotice.querySelector('.choice-print-continue');
 const printCopy={
- fr:{title:'Œuvres d’art',paper:"Chaque tirage est réalisé sur papier d'archives de qualité musée, garantissant une longévité exceptionnelle et la préservation des couleurs.",note:"Les œuvres sont vendues sans cadre. Un encadrement professionnel d'archives est recommandé pour une conservation et une mise en valeur optimales.",continue:'Voir la Collection',video:'Encadrement d’une édition d’art'},
- en:{title:'Artworks',paper:'Each print is produced on museum-grade archival paper, ensuring exceptional longevity and color preservation.',note:'Note: Prints are sold unframed. Professional archival framing is recommended for optimal preservation and display.',continue:'View Collection',video:'Framing a fine art edition'}
+ fr:{title:'Œuvres d’art',paper:"Œuvres originales, reproduites avec une fidélité exceptionnelle sur papier d’art de qualité musée, préservant leur profondeur, leurs détails et leurs couleurs.",note:"Les œuvres sont vendues sans cadre. Un encadrement professionnel d'archives est recommandé pour une conservation et une mise en valeur optimales.",continue:'Voir la Collection',video:'Encadrement d’une édition d’art'},
+ en:{title:'Artworks',paper:'Original works, reproduced with exceptional fidelity on museum-grade archival paper, preserving their depth, detail, and colour.',note:'Note: Prints are sold unframed. Professional archival framing is recommended for optimal preservation and display.',continue:'View Collection',video:'Framing a fine art edition'}
 };
 function translatePrintNotice(){
  const c=printCopy[lang()];
