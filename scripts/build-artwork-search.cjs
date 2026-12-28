@@ -33,7 +33,7 @@ for(const work of designs)for(const lang of ['en','fr']){
  for(const [property,value]of Object.entries({'og:title':title,'og:description':description,'og:url':url,'og:image':image}))html=html.replace(new RegExp('<meta property="'+property+'" content="[^"]*">'),'<meta property="'+property+'" content="'+esc(value)+'">');
  html=html.replace('</head>','<link rel="alternate" hreflang="en" href="'+en+'"><link rel="alternate" hreflang="fr" href="'+fr+'"><link rel="alternate" hreflang="x-default" href="'+en+'"><script type="application/ld+json">'+JSON.stringify(searchGraph).replace(/</g,'\\u003c')+'</script></head>');
  html=html.replace('<dialog id="artwork-detail"','<dialog open id="artwork-detail"');
- html=html.replace('<img id="detail-image" alt="">','<img id="detail-image" src="'+work.image+'" alt="'+esc(workTitle)+'">');
+ html=html.replace('<img id="detail-image" alt="">','<img id="detail-image" src="'+(work.unframedImage??work.image)+'" alt="'+esc(workTitle)+'">');
  for(const [id,value]of Object.entries({'detail-title':workTitle,'detail-description':description,'detail-year':work.year,'detail-price':(lang==='fr'?'À partir de €':'From €')+work.basePrice,'detail-sizes':artworkSizeSummary(work,lang)}))html=html.replace(new RegExp('(<[^>]+id="'+id+'"[^>]*>).*?(<\\/[^>]+>)'),(_,a,b)=>a+esc(value)+b);
  if(work.techniqueEn)html=html.replace('<p id="detail-technique" hidden></p>','<p id="detail-technique">'+esc(lang==='fr'?'Technique : '+work.technique:'Technique: '+work.techniqueEn)+'</p>');
  // Reuse the real collection's viewer and enquiry form, not a separate design.
