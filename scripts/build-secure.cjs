@@ -10,7 +10,7 @@ const files = ['favicon.ico','apple-touch-icon.png','index.html','artworks.html'
   'artwork-request.css','artwork-request.js','collection-choice.css','collection-choice.js','collection-intro.css','collection-intro.js',
   'language-choice.js','language-choice.css','cookie-consent.js','cookie-consent.css',
   'legal.css','legal-notice.html','legal-notice-en.html','privacy-policy.html','privacy-policy-en.html',
-  'terms.html','terms-en.html','robots.txt','sitemap.xml','1740fa0679ca3cc397462e4b074feda7.txt'];
+  'terms.html','terms-en.html','robots.txt','sitemap.xml','1740fa0679ca3cc397462e4b074feda7.txt','google761cd7a7795183e5.html'];
 for (const file of files) fs.copyFileSync(path.join(root,file),path.join(out,file));
 for (const directory of ['images','fonts']) {
   const source = path.join(root,directory);
