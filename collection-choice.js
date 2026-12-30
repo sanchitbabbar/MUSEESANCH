@@ -128,7 +128,8 @@ function renderRelatedOriginals(){
   const link=document.createElement('a');link.className='original-preview';
   const address=new URL(location.href);address.searchParams.set('original',originalSlugs[index]);link.href=address.pathname+address.search;
   const image=document.createElement('img');image.src='./images/auctions/'+originalSlugs[index]+'-preview.webp';image.alt='';image.width=image.height=420;image.loading='lazy';image.decoding='async';
-  const title=document.createElement('span');title.textContent=artwork.title;link.append(image,title);
+  const frame=document.createElement('span');frame.className='original-frame';frame.append(image);
+  const title=document.createElement('span');title.textContent=artwork.title;link.append(frame,title);
   link.onclick=event=>{
    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    event.preventDefault();if(changingView)return;
