@@ -206,6 +206,7 @@
 @media(prefers-reduced-motion:reduce){.collection-view-arriving{animation:none!important}}
 
 .choice-provenance{display:block;margin-top:4px}
+.choice-authenticity{display:block;margin-top:4px}
 
 /* Quieter mobile enquiry surfaces. */
 @media(max-width:700px){
