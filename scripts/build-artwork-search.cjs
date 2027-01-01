@@ -52,7 +52,7 @@ sitemap=sitemap.replace('</urlset>',bilingualEntries+'</urlset>');fs.writeFileSy
 for(const filename of ['index.html','artworks.html']){
  const file=path.join(out,filename);let page=fs.readFileSync(file,'utf8');
  const graph={'@context':'https://schema.org','@graph':[
-  {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'MUSÉE SANCH',inLanguage:['fr','en'],publisher:{'@type':'Person','@id':'https://sanchitbabbar.com/#person',name:'Sanchit Babbar',url:'https://sanchitbabbar.com/'}},
+  {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'MUSÉE SANCH',inLanguage:['fr','en'],about:{'@type':'Person','@id':'https://sanchitbabbar.com/#person',name:'Sanchit Babbar',jobTitle:['Artist','Designer','Actor','Dancer','Creative Director'],url:'https://sanchitbabbar.com/'},publisher:{'@type':'Person','@id':'https://sanchitbabbar.com/#person',name:'Sanchit Babbar',url:'https://sanchitbabbar.com/'}},
   {'@type':'CollectionPage','@id':origin+'/'+(filename==='index.html'?'':filename),url:origin+'/'+(filename==='index.html'?'':filename),name:'MUSÉE SANCH — Sanchit Babbar',isPartOf:{'@id':origin+'/#website'},mainEntity:{'@type':'ItemList',itemListElement:designs.map((work,index)=>({'@type':'ListItem',position:index+1,name:work.title,url:origin+'/artworks/fr/'+work.id+'.html'}))}}
  ]};
  page=page.replace('</head>','<meta name="robots" content="index,follow,max-image-preview:large"><script type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script></head>');fs.writeFileSync(file,page);

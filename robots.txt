@@ -5,3 +5,12 @@ Disallow: /functions/
 Disallow: /deploy/
 Disallow: /cloudflare-deploy/
 Sitemap: https://www.museesanch.com/sitemap.xml
+
+# Search assistants may discover the same public content as regular visitors.
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /functions/
+Disallow: /deploy/
+Disallow: /cloudflare-deploy/

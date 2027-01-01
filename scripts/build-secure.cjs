@@ -28,11 +28,12 @@ for (const directory of ['images','fonts']) {
 }
 fs.cpSync(path.join(root,'functions'),path.join(out,'functions'),{recursive:true});
 const searchPaths = require('./build-artwork-search.cjs')(root,out);
+const originalSearch = require('./build-original-search.cjs')(root,out);
 const assetPaths = [];
 function listAssets(dir) { for (const item of fs.readdirSync(dir,{withFileTypes:true})) { const absolute=path.join(dir,item.name); if(item.isDirectory()) listAssets(absolute); else assetPaths.push('/'+path.relative(out,absolute).split(path.sep).join('/')); } }
 for (const directory of ['images','fonts']) listAssets(path.join(out,directory));
 const publicPaths = [...searchPaths, '/', ...assetPaths, ...files.map(file=>'/'+file), ...files.filter(file=>file.endsWith('.html')).map(file=>'/'+file.slice(0,-5)), '/api/visitor-language.php'];
-const middleware = 'const SECURITY_HEADERS = '+JSON.stringify(headers)+';\nconst PUBLIC_FILES = '+JSON.stringify(publicPaths)+';\n'+fs.readFileSync(path.join(root,'security/pages-middleware.js'),'utf8');
+const middleware = 'const ORIGINAL_SEARCH = '+JSON.stringify(originalSearch)+';\n'+'const SECURITY_HEADERS = '+JSON.stringify(headers)+';\nconst PUBLIC_FILES = '+JSON.stringify(publicPaths)+';\n'+fs.readFileSync(path.join(root,'security/pages-middleware.js'),'utf8');
 fs.writeFileSync(path.join(out,'functions/_middleware.js'),middleware);
 fs.writeFileSync(path.join(out,'_routes.json'),JSON.stringify({version:1,include:['/*'],exclude:[]},null,2));
 fs.writeFileSync(path.join(out,'_headers'),'/*\n'+Object.entries(headers).map(([k,v])=>`  ${k}: ${v}`).join('\n')+'\n  ! Access-Control-Allow-Origin\n');
