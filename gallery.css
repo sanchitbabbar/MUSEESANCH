@@ -78,3 +78,5 @@ header .back:focus,header .back:focus-visible{outline:none;box-shadow:none;text-
 .artwork-card img[src$="/une-ode-silencieuse-gallery.webp"]{object-fit:contain;background:#000}
 
 .artwork-card img[src$="/au-fil-de-ses-moi-thumbnail-colour-branded.svg"]{object-fit:contain;background:#000}
+
+.artwork-card img[src$="/telle-que-mon-coeur-la-voit-thumbnail-colour-branded.svg"]{object-fit:contain;background:#000}
