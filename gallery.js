@@ -44,13 +44,7 @@ for (const [index, work] of designs.entries()) {
  card.addEventListener('touchstart',()=>warmArtwork(work),{passive:true});
  card.addEventListener('click', () => {
   window.dispatchEvent(new CustomEvent('musee:artwork-selected',{detail:work}));returnTo=card; const image=document.getElementById('detail-image'); showArtworkImage(image,work); image.alt=artworkTitle(work,language); image.classList.remove('framed'); image.closest('.image-panel').classList.remove('is-framed'); document.getElementById('artwork-toggle').setAttribute('aria-pressed','true');
-  document.getElementById('detail-title').textContent=artworkTitle(work,language);
-  document.getElementById('detail-description').textContent=(language==='fr'?work.descriptionFr:work.descriptionEn);
-  document.getElementById('detail-description').style.whiteSpace=work.id==='telle-que-mon-coeur-la-voit'?'pre-line':'';
-  updateArtworkTechnique(work);
-  document.getElementById('detail-year').textContent=work.year+(language==='fr'?' · Édition limitée · ':' · Limited edition · ')+work.availablePieces+(language==='fr'?' exemplaire(s) disponible(s)':' pieces available');
-  document.getElementById('detail-price').textContent=(language==='fr'?'À partir de €':'From €')+work.basePrice;
-  document.getElementById('detail-sizes').textContent=artworkSizeSummary(work,language);
+  updateArtworkCopy(work);
   document.getElementById('frame-toggle').setAttribute('aria-pressed','false');
   dialog.showModal(); document.body.style.overflow='hidden';
   // Opening an artwork must start at its heading, not at the image controls or a previous scroll position.
@@ -101,7 +95,17 @@ function renderAbout(){
  for(const text of aboutContent[language][key]){const p=document.createElement('p');p.textContent=text;section.append(p);}
  }
 }
+function updateArtworkCopy(work){
+  document.getElementById('detail-title').textContent=artworkTitle(work,language);
+  document.getElementById('detail-description').textContent=(language==='fr'?work.descriptionFr:work.descriptionEn);
+  document.getElementById('detail-description').style.whiteSpace=work.id==='telle-que-mon-coeur-la-voit'?'pre-line':'';
+  updateArtworkTechnique(work);
+  document.getElementById('detail-year').textContent=work.year+(language==='fr'?' · Édition limitée · ':' · Limited edition · ')+work.availablePieces+(language==='fr'?' exemplaire(s) disponible(s)':' pieces available');
+  document.getElementById('detail-price').textContent=(language==='fr'?'À partir de €':'From €')+work.basePrice;
+  document.getElementById('detail-sizes').textContent=artworkSizeSummary(work,language);
+}
 function updateLanguage(){
+ if(techniqueWork)updateArtworkCopy(techniqueWork);
  updateArtworkTechnique();
  const fr=language==='fr';document.documentElement.lang=language;
  document.querySelector('header h1').textContent=fr?'Œuvres d’art':'Artworks';
