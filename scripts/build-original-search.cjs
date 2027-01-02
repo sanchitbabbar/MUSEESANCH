@@ -21,5 +21,8 @@ module.exports=function(root,out){
  const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
  let sitemap=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');sitemap=sitemap.replace('</urlset>',Object.values(metadata).map(item=>'<url><loc>'+escape(item.url)+'</loc></url>').join('')+'</urlset>');fs.writeFileSync(path.join(out,'sitemap.xml'),sitemap);
  let images=fs.readFileSync(path.join(out,'image-sitemap.xml'),'utf8');images=images.replace('</urlset>',Object.values(metadata).map(item=>'<url><loc>'+escape(item.url)+'</loc><image:image><image:loc>'+escape(item.image)+'</image:loc></image:image></url>').join('')+'</urlset>');fs.writeFileSync(path.join(out,'image-sitemap.xml'),images);
- return metadata;
+ const collectionUrl=origin+'/artworks.html?collection=originals';
+ const collection={title:'Original works · Œuvres originales | MUSÉE SANCH',description:'Original artworks by Sanchit Babbar. Œuvres originales de Sanchit Babbar.',url:collectionUrl,image:Object.values(metadata)[0].image,graph:{'@context':'https://schema.org','@type':'CollectionPage','@id':collectionUrl+'#collection',url:collectionUrl,name:'Original works · Œuvres originales',inLanguage:['fr','en'],mainEntity:{'@type':'ItemList',itemListElement:context.works.map((work,index)=>({work,index})).sort((a,b)=>a.work.minimumProposal-b.work.minimumProposal).map(({work,index},position)=>({'@type':'ListItem',position:position+1,name:work.title,url:metadata[slugs[index]].url}))}}};
+ const updated=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8').replace('</urlset>','<url><loc>'+escape(collectionUrl)+'</loc></url></urlset>');fs.writeFileSync(path.join(out,'sitemap.xml'),updated);
+ return {originals:metadata,collection};
 };

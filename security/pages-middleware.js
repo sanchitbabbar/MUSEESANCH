@@ -23,7 +23,7 @@ export async function onRequest(context) {
   }
   // Every visitor gets the same search metadata. No bot-specific content or UI changes.
   const requestedOriginal=new URL(request.url).searchParams.get('original');
-  const metadata=(pathname==='/artworks.html'||pathname==='/artworks')&&requestedOriginal&&Object.hasOwn(ORIGINAL_SEARCH,requestedOriginal)?ORIGINAL_SEARCH[requestedOriginal]:null;
+  const metadata=(pathname==='/artworks.html'||pathname==='/artworks')?(requestedOriginal&&Object.hasOwn(ORIGINAL_SEARCH,requestedOriginal)?ORIGINAL_SEARCH[requestedOriginal]:new URL(request.url).searchParams.get('collection')==='originals'?ORIGINAL_COLLECTION_SEARCH:null):null;
   let assetRequest=request;
   if(metadata){assetRequest=new Request(request);assetRequest.headers.delete('If-None-Match');assetRequest.headers.delete('If-Modified-Since');}
   const original=await context.next(assetRequest);
